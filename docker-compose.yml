@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  anythingllm:
+    image: mintplexlabs/anythingllm
+    container_name: anythingllm
+    ports:
+      - "3001:3001"
+    environment:
+      # Storage
+      - STORAGE_DIR=/app/server/storage
+
+      # Sécurité
+      - JWT_SECRET=${JWT_SECRET}
+
+      # Provider (configuré ensuite dans l'UI)
+      - LLM_PROVIDER=bedrock
+
+      # Vector DB
+      - VECTOR_DB=lancedb
+
+      # Audio / TTS
+      - WHISPER_PROVIDER=local
+      - TTS_PROVIDER=native
+
+      # Sécurité app
+      - PASSWORDMINCHAR=8
+
+    volumes:
+      - anythingllm_storage:/app/server/storage
+
+    restart: always
+
+volumes:
+  anythingllm_storage:
